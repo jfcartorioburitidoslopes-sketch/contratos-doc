@@ -1,0 +1,5 @@
+[build]
+  publish = "recibos-requerimentos-site"
+
+[functions]
+  directory = "recibos-requerimentos-site/.netlify-noop"

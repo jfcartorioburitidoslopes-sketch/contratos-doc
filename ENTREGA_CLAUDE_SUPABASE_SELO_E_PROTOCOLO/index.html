@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selo &amp; Protocolo</title>
+<meta name="description" content="Plataforma elegante para emissão de recibos e requerimentos com pré-visualização profissional, marca d'água e histórico local.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#071019;
+  --bg-soft:#102233;
+  --panel:#0d1824cc;
+  --panel-strong:#122131;
+  --line:#213749;
+  --line-soft:#31475a;
+  --text:#edf3f7;
+  --muted:#97a8b6;
+  --accent:#d8a45d;
+  --accent-strong:#f0c98b;
+  --sage:#80a390;
+  --rose:#ca8f79;
+  --paper:#f8f3ea;
+  --paper-line:#d8c8af;
+  --shadow:0 22px 70px rgba(1,8,14,.4);
+  --radius-xl:28px;
+  --radius-lg:22px;
+  --radius-md:16px;
+  --radius-sm:12px;
+  --ui-font:"Manrope",system-ui,sans-serif;
+  --display-font:"Cormorant Garamond",serif;
+  --doc-font:"Source Serif 4","Times New Roman",serif;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:var(--ui-font);
+  color:var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(216,164,93,.18), transparent 32%),
+    radial-gradient(circle at right 20%, rgba(128,163,144,.12), transparent 28%),
+    linear-gradient(180deg, #08111a 0%, #09141f 38%, #071019 100%);
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+  background-size:44px 44px;
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.45), transparent 85%);
+}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+.shell{
+  width:min(1500px, calc(100% - 32px));
+  margin:24px auto 40px;
+}
+.hero{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(216,164,93,.18);
+  background:
+    linear-gradient(135deg, rgba(18,33,49,.98), rgba(9,20,31,.92)),
+    radial-gradient(circle at top right, rgba(216,164,93,.15), transparent 35%);
+  border-radius:32px;
+  padding:26px 28px 30px;
+  box-shadow:var(--shadow);
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  right:-110px;
+  top:-110px;
+  width:320px;
+  height:320px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(216,164,93,.15), rgba(216,164,93,0));
+  filter:blur(8px);
+}
+.topline{
+  display:flex;
+  justify-content:space-between;
+  gap:18px;
+  align-items:flex-start;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+}
+.brand-mark{
+  width:58px;
+  height:58px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  background:
+    linear-gradient(145deg, rgba(216,164,93,.28), rgba(216,164,93,.05)),
+    linear-gradient(145deg, #233446, #0d1824);
+  border:1px solid rgba(240,201,139,.28);
+  color:var(--accent-strong);
+  font-size:26px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.brand-copy h1{
+  margin:0;
+  font-family:var(--display-font);
+  font-size:52px;
+  line-height:.95;
+  letter-spacing:.02em;
+}
+.brand-copy p{
+  margin:10px 0 0;
+  max-width:720px;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.75;
+}
+.pill-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+.pill{
+  padding:10px 14px;
+  border-radius:999px;
+  border:1px solid rgba(216,164,93,.16);
+  background:rgba(255,255,255,.03);
+  color:#dbe7ef;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.03em;
+}
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(120px, 1fr));
+  gap:12px;
+  min-width:min(100%, 360px);
+}
+.stat{
+  padding:16px 16px 14px;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.06);
+  background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+}
+.stat b{
+  display:block;
+  font-size:26px;
+  margin-bottom:4px;
+  color:var(--accent-strong);
+}
+.stat span{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.55;
+}
+.workspace{
+  display:grid;
+  grid-template-columns:minmax(420px, 640px) minmax(360px, 1fr);
+  gap:18px;
+  margin-top:18px;
+}
+.panel{
+  border:1px solid rgba(255,255,255,.06);
+  background:var(--panel);
+  backdrop-filter:blur(14px);
+  border-radius:26px;
+  box-shadow:var(--shadow);
+}
+.left-panel{
+  padding:18px;
+}
+.right-panel{
+  padding:18px;
+  position:sticky;
+  top:18px;
+  align-self:start;
+}
+.section{
+  border:1px solid rgba(255,255,255,.05);
+  background:linear-gradient(180deg, rgba(255,255,255,.028), rgba(255,255,255,.015));
+  border-radius:20px;
+  padding:18px;
+  margin-bottom:16px;
+}
+.section:last-child{margin-bottom:0}
+.section-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:14px;
+}
+.eyebrow{
+  display:block;
+  color:var(--accent);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  margin-bottom:5px;
+}
+.section h2,
+.section h3{
+  margin:0;
+  font-size:20px;
+  font-weight:800;
+}
+.section-note{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.65;
+}
+.tabbar{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:16px;
+}
+.tab{
+  border:1px solid rgba(255,255,255,.07);
+  background:#0d1824;
+  color:#d7e3ea;
+  border-radius:18px;
+  padding:16px 18px;
+  text-align:left;
+  cursor:pointer;
+  transition:.22s ease;
+}
+.tab small{
+  display:block;
+  color:var(--muted);
+  margin-top:4px;
+  font-size:12px;
+}
+.tab.active{
+  background:linear-gradient(135deg, rgba(216,164,93,.22), rgba(216,164,93,.08));
+  border-color:rgba(240,201,139,.4);
+  transform:translateY(-1px);
+}
+.grid{
+  display:grid;
+  gap:12px;
+}
+.grid.two{grid-template-columns:repeat(2, minmax(0, 1fr))}
+.grid.three{grid-template-columns:repeat(3, minmax(0, 1fr))}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.field.span-2{grid-column:span 2}
+.field.span-3{grid-column:span 3}
+.field label{
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:#afbfcb;
+}
+.field input,
+.field select,
+.field textarea{
+  width:100%;
+  border:none;
+  outline:none;
+  color:var(--text);
+  background:#09131d;
+  border-radius:14px;
+  padding:14px 15px;
+  border:1px solid rgba(255,255,255,.08);
+  transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+  border-color:rgba(240,201,139,.45);
+  box-shadow:0 0 0 4px rgba(216,164,93,.08);
+}
+.field textarea{
+  min-height:118px;
+  resize:vertical;
+  line-height:1.7;
+}
+.chip-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.chip{
+  padding:10px 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.08);
+  background:#0b1621;
+  color:#dbe6ee;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.18s ease;
+}
+.chip:hover{border-color:rgba(240,201,139,.35);color:var(--accent-strong)}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.btn{
+  border:none;
+  cursor:pointer;
+  border-radius:14px;
+  padding:12px 16px;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.01em;
+  transition:.18s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{
+  background:linear-gradient(135deg, #d8a45d, #efc488);
+  color:#1b1105;
+}
+.btn.secondary{
+  background:#132333;
+  color:#e9f2f6;
+  border:1px solid rgba(255,255,255,.08);
+}
+.btn.ghost{
+  background:transparent;
+  color:#c5d3dc;
+  border:1px solid rgba(255,255,255,.08);
+}
+.btn.soft{
+  background:rgba(128,163,144,.12);
+  color:#d7efe1;
+  border:1px solid rgba(128,163,144,.18);
+}
+.toolbar{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.toolbar-group{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.preview-wrap{
+  background:linear-gradient(180deg, #fffdf9, #f7f0e6);
+  border-radius:24px;
+  padding:18px;
+  border:1px solid rgba(216,164,93,.22);
+}
+.preview-sheet{
+  position:relative;
+  overflow:hidden;
+  min-height:920px;
+  border-radius:18px;
+  background:var(--paper);
+  color:#25190e;
+  box-shadow:0 16px 36px rgba(62,36,15,.12);
+  padding:54px 56px;
+  border:1px solid rgba(124,85,30,.1);
+}
+.doc-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:18px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--paper-line);
+  margin-bottom:24px;
+}
+.doc-brand h3{
+  margin:0;
+  font-family:var(--display-font);
+  font-size:36px;
+  line-height:.95;
+}
+.doc-brand p{
+  margin:8px 0 0;
+  color:#6f5b46;
+  line-height:1.7;
+  font-size:13px;
+}
+.doc-meta{
+  text-align:right;
+  font-size:12px;
+  color:#715d49;
+  line-height:1.7;
+}
+.doc-title{
+  text-align:center;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-size:15px;
+  margin:4px 0 26px;
+}
+.doc-body{
+  font-family:var(--doc-font);
+  font-size:12.5pt;
+  line-height:1.95;
+  text-align:justify;
+}
+.doc-body p{
+  margin:0 0 var(--doc-paragraph-spacing, 12px);
+  text-indent:var(--doc-indent, 2cm);
+}
+.doc-body p.no-indent{text-indent:0}
+.receipt-doc{
+  position:relative;
+  font-family:Arial,sans-serif;
+}
+.receipt-watermark{
+  position:absolute;
+  inset:125px 0 130px 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+  opacity:.08;
+}
+.receipt-watermark img{
+  width:320px;
+  max-width:68%;
+}
+.receipt-top{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  margin-bottom:18px;
+}
+.receipt-top img{
+  width:86px;
+  height:86px;
+  object-fit:contain;
+  margin-bottom:4px;
+}
+.receipt-cartorio{
+  font-family:Arial Black,Arial,sans-serif;
+  font-size:22pt;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  color:#122d74;
+}
+.receipt-address{
+  font-size:10.5pt;
+  line-height:1.45;
+  color:#28211a;
+}
+.receipt-title{
+  margin:24px 0 22px;
+  text-align:center;
+  font-family:Arial Black,Arial,sans-serif;
+  font-size:15pt;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.receipt-body{
+  position:relative;
+  z-index:1;
+  font-family:Arial,sans-serif;
+  font-size:12pt;
+  line-height:2;
+  text-align:justify;
+}
+.receipt-body p{
+  margin:0 0 14px;
+  text-indent:0;
+}
+.receipt-date-line{
+  margin-top:34px;
+  text-align:right;
+  font-size:12pt;
+}
+.receipt-signature{
+  margin-top:54px;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+.receipt-signature-line{
+  width:360px;
+  max-width:100%;
+  margin:0 auto 10px;
+  border-top:1px solid #2f2417;
+}
+.receipt-signature-name{
+  font-size:12pt;
+  font-weight:700;
+}
+.receipt-signature-role{
+  font-size:11pt;
+}
+.receipt-footer-note{
+  margin-top:38px;
+  text-align:center;
+  font-size:10px;
+  color:#6f5b46;
+}
+.signature{
+  margin-top:48px;
+  text-align:center;
+}
+.signature-line{
+  width:280px;
+  margin:0 auto 8px;
+  border-top:1px solid #3d2b19;
+}
+.signature b{
+  display:block;
+  font-family:var(--doc-font);
+  font-size:12pt;
+}
+.signature span{
+  color:#6f5b46;
+  font-size:11pt;
+  font-family:var(--doc-font);
+}
+.collection{
+  display:grid;
+  gap:10px;
+  max-height:420px;
+  overflow:auto;
+  padding-right:4px;
+}
+.collection-item{
+  border:1px solid rgba(255,255,255,.06);
+  background:#0b1621;
+  padding:14px;
+  border-radius:16px;
+}
+.collection-item h4{
+  margin:0 0 6px;
+  font-size:14px;
+}
+.collection-item p{
+  margin:0 0 10px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+.mini-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.mini-btn{
+  border:none;
+  cursor:pointer;
+  border-radius:12px;
+  padding:9px 11px;
+  background:#132333;
+  color:#e9f2f6;
+  font-size:12px;
+  font-weight:700;
+}
+.mini-btn.danger{
+  background:rgba(202,143,121,.12);
+  color:#ffd7ca;
+}
+.muted-card{
+  border:1px dashed rgba(255,255,255,.12);
+  border-radius:16px;
+  padding:18px;
+  color:var(--muted);
+  text-align:center;
+  line-height:1.7;
+}
+.footer-note{
+  margin-top:16px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+.hidden{display:none!important}
+@media (max-width:1180px){
+  .workspace{grid-template-columns:1fr}
+  .right-panel{position:static}
+}
+@media (max-width:840px){
+  .shell{width:min(100% - 18px, 100%)}
+  .hero{padding:22px 18px 24px}
+  .brand-copy h1{font-size:38px}
+  .hero-stats{grid-template-columns:1fr}
+  .grid.two,.grid.three{grid-template-columns:1fr}
+  .field.span-2,.field.span-3{grid-column:auto}
+  .preview-sheet{padding:28px 22px}
+  .receipt-cartorio{font-size:18pt}
+}
+@media print{
+  body{background:#fff}
+  body::before,.hero,.left-panel,.footer-note{display:none!important}
+  .shell,.workspace,.right-panel,.panel,.preview-wrap,.preview-sheet{
+    width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    border:none!important;
+    box-shadow:none!important;
+    background:#fff!important;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="topline">
+        <div>
+          <div class="brand">
+            <div class="brand-mark">SP</div>
+            <div class="brand-copy">
+              <h1>Selo &amp; Protocolo</h1>
+              <p>Uma bancada documental mais refinada, criada para recibos e requerimentos com linguagem formal, visual marcante e impressão pronta para uso real no atendimento.</p>
+            </div>
+          </div>
+          <div class="pill-row">
+            <span class="pill">Recibos no estilo cartorário</span>
+            <span class="pill">Requerimentos em texto corrido</span>
+            <span class="pill">Modelos locais e histórico</span>
+            <span class="pill">Marca d'água anti-falsificação</span>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <b>2</b>
+            <span>Fluxos centrais, sem contratos e sem registro de imóveis.</span>
+          </div>
+          <div class="stat">
+            <b>100%</b>
+            <span>Pré-visualização em tempo real com estilo editorial mais limpo.</span>
+          </div>
+          <div class="stat">
+            <b>Local</b>
+            <span>Rascunhos, modelos e histórico guardados no próprio navegador.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="panel left-panel">
+        <div class="section">
+          <span class="eyebrow">Fluxo Principal</span>
+          <div class="section-head">
+            <div>
+              <h2>Escolha o documento</h2>
+              <div class="section-note">O sistema mantém o foco só no que interessa aqui: recibos bem escritos e requerimentos com apresentação formal.</div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <button class="tab active" id="tab-receipt" onclick="switchTab('receipt')">
+              <strong>Recibo</strong>
+              <small>Recebimento, pagamento, sinal, entrada ou quitação parcial.</small>
+            </button>
+            <button class="tab" id="tab-request" onclick="switchTab('request')">
+              <strong>Requerimento</strong>
+              <small>Pedidos formais com texto corrido, linguagem mais natural e assinatura pronta.</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">Identidade Do Documento</span>
+          <div class="grid two">
+            <div class="field">
+              <label>Nome do cartório ou escritório</label>
+              <input id="office-name" placeholder="Ex.: Ofício Extrajudicial Central" oninput="handleOfficeChange()">
+            </div>
+            <div class="field">
+              <label>Subtítulo institucional</label>
+              <input id="office-subtitle" placeholder="Ex.: Atendimento documental e atos essenciais" oninput="handleOfficeChange()">
+            </div>
+            <div class="field">
+              <label>Cidade</label>
+              <input id="office-city" placeholder="Buriti dos Lopes" oninput="handleOfficeChange()">
+            </div>
+            <div class="field">
+              <label>Estado</label>
+              <input id="office-state" placeholder="PI" oninput="handleOfficeChange()">
+            </div>
+            <div class="field span-2">
+              <label>Rodapé institucional</label>
+              <input id="office-footer" placeholder="Documento emitido em ambiente interno para conferência e impressão." oninput="handleOfficeChange()">
+            </div>
+          </div>
+        </div>
+
+        <div class="section" id="receipt-panel">
+          <span class="eyebrow">Recibo</span>
+          <div class="section-head">
+            <div>
+              <h2>Dados do recibo</h2>
+              <div class="section-note">O texto é montado de forma mais natural, com foco em leitura corrida e aparência profissional.</div>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div class="field span-2">
+              <label>Nome de quem pagou</label>
+              <input id="r-name" placeholder="Nome completo ou razão social" oninput="updateDraft('receipt')">
+            </div>
+            <div class="field">
+              <label>CPF ou CNPJ</label>
+              <input id="r-doc" placeholder="000.000.000-00" oninput="updateDraft('receipt')">
+            </div>
+            <div class="field">
+              <label>Município</label>
+              <input id="r-city" placeholder="Cidade do cliente" oninput="updateDraft('receipt')">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:12px">
+            <label>Serviços rápidos</label>
+            <div class="chip-list">
+              <button class="chip" onclick="setReceiptService('Reconhecimento de firma')">Reconhecimento de firma</button>
+              <button class="chip" onclick="setReceiptService('Autenticação de documento')">Autenticação</button>
+              <button class="chip" onclick="setReceiptService('Procuração')">Procuração</button>
+              <button class="chip" onclick="setReceiptService('Escritura pública')">Escritura pública</button>
+              <button class="chip" onclick="setReceiptService('Certidão')">Certidão</button>
+              <button class="chip" onclick="setReceiptService('Serviço administrativo')">Serviço administrativo</button>
+            </div>
+          </div>
+
+          <div class="grid three" style="margin-top:12px">
+            <div class="field">
+              <label>Valor recebido</label>
+              <input id="r-amount" placeholder="174,00" oninput="updateDraft('receipt')">
+            </div>
+            <div class="field">
+              <label>Desconto</label>
+              <input id="r-discount" placeholder="0,00" oninput="updateDraft('receipt')">
+            </div>
+            <div class="field">
+              <label>Forma de pagamento</label>
+              <select id="r-method" onchange="updateDraft('receipt')">
+                <option>PIX</option>
+                <option>Dinheiro</option>
+                <option>Cartão de débito</option>
+                <option>Cartão de crédito</option>
+                <option>Transferência bancária</option>
+                <option>Boleto</option>
+                <option>Cheque</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid three" style="margin-top:12px">
+            <div class="field">
+              <label>Serviço</label>
+              <input id="r-service" placeholder="Descrição do serviço prestado" oninput="updateDraft('receipt')">
+            </div>
+            <div class="field">
+              <label>Data</label>
+              <input id="r-date" type="date" onchange="updateDraft('receipt')">
+            </div>
+            <div class="field">
+              <label>Protocolo</label>
+              <input id="r-protocol" placeholder="Se houver" oninput="updateDraft('receipt')">
+            </div>
+          </div>
+
+          <div class="grid two" style="margin-top:12px">
+            <div class="field">
+              <label>Responsável pela emissão</label>
+              <input id="r-signer" placeholder="Nome de quem assina" oninput="updateDraft('receipt')">
+            </div>
+            <div class="field">
+              <label>Cargo ou função</label>
+              <input id="r-role" placeholder="Escrevente, atendente, responsável" oninput="updateDraft('receipt')">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:12px">
+            <label>Observação no documento</label>
+            <textarea id="r-notes" placeholder="Observações opcionais que devam aparecer no recibo." oninput="updateDraft('receipt')"></textarea>
+          </div>
+        </div>
+
+        <div class="section hidden" id="request-panel">
+          <span class="eyebrow">Requerimento</span>
+          <div class="section-head">
+            <div>
+              <h2>Dados do requerimento</h2>
+              <div class="section-note">A composição foi pensada para ficar menos travada e mais próxima de um texto humano formal.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Modelos rápidos</label>
+            <div class="chip-list">
+              <button class="chip" onclick="applyRequestPreset('certidao')">Solicitação de certidão</button>
+              <button class="chip" onclick="applyRequestPreset('segunda_via')">Segunda via</button>
+              <button class="chip" onclick="applyRequestPreset('retificacao')">Retificação cadastral</button>
+              <button class="chip" onclick="applyRequestPreset('juntada')">Juntada de documentos</button>
+              <button class="chip" onclick="applyRequestPreset('prioridade')">Prioridade de análise</button>
+              <button class="chip" onclick="applyRequestPreset('desistencia')">Desistência</button>
+            </div>
+          </div>
+
+          <div class="grid two" style="margin-top:12px">
+            <div class="field span-2">
+              <label>Destinatário</label>
+              <input id="q-destination" placeholder="Ilmo.(a) Sr.(a) Oficial / Setor / Coordenação..." oninput="updateDraft('request')">
+            </div>
+            <div class="field span-2">
+              <label>Nome do requerente</label>
+              <input id="q-name" placeholder="Nome completo do requerente" oninput="updateDraft('request')">
+            </div>
+            <div class="field">
+              <label>CPF</label>
+              <input id="q-doc" placeholder="000.000.000-00" oninput="updateDraft('request')">
+            </div>
+            <div class="field">
+              <label>Protocolo / referência</label>
+              <input id="q-reference" placeholder="Processo, protocolo ou referência interna" oninput="updateDraft('request')">
+            </div>
+          </div>
+
+          <div class="grid two" style="margin-top:12px">
+            <div class="field">
+              <label>Cidade</label>
+              <input id="q-city" placeholder="Cidade do requerente" oninput="updateDraft('request')">
+            </div>
+            <div class="field">
+              <label>Data</label>
+              <input id="q-date" type="date" onchange="updateDraft('request')">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:12px">
+            <label>Assunto resumido</label>
+            <input id="q-subject" placeholder="Ex.: pedido de certidão / retificação / juntada" oninput="updateDraft('request')">
+          </div>
+
+          <div class="field" style="margin-top:12px">
+            <label>Corpo do pedido</label>
+            <textarea id="q-body" placeholder="Descreva o que está sendo pedido e os fundamentos necessários." oninput="updateDraft('request')"></textarea>
+          </div>
+
+          <div class="grid two" style="margin-top:12px">
+            <div class="field">
+              <label>Assinatura</label>
+              <input id="q-signer" placeholder="Nome que aparecerá na assinatura" oninput="updateDraft('request')">
+            </div>
+            <div class="field">
+              <label>Cargo ou qualidade</label>
+              <input id="q-role" placeholder="Requerente / representante / advogado" oninput="updateDraft('request')">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:12px">
+            <label>Observação final</label>
+            <textarea id="q-notes" placeholder="Ex.: documentos anexos, prioridade ou observações finais." oninput="updateDraft('request')"></textarea>
+          </div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">Ações</span>
+          <div class="actions">
+            <button class="btn primary" onclick="saveCurrentHistory()">Salvar no histórico</button>
+            <button class="btn secondary" onclick="saveCurrentTemplate()">Salvar como modelo</button>
+            <button class="btn soft" onclick="exportWord()">Exportar Word</button>
+            <button class="btn ghost" onclick="resetCurrentForm()">Limpar campos</button>
+          </div>
+        </div>
+      </section>
+      <aside class="panel right-panel">
+        <div class="section">
+          <span class="eyebrow">Pré-visualização</span>
+          <div class="toolbar">
+            <div>
+              <h2 style="margin:0">Documento ao vivo</h2>
+              <div class="section-note">A prévia acompanha seus ajustes de texto e formatação em tempo real.</div>
+            </div>
+            <div class="toolbar-group">
+              <button class="btn secondary" onclick="copyPreviewText()">Copiar texto</button>
+              <button class="btn primary" onclick="printPreview()">Imprimir</button>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <div class="preview-sheet" id="preview-sheet">
+              <div id="preview-content"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">Formatação</span>
+          <div class="grid two">
+            <div class="field">
+              <label>Estilo do documento</label>
+              <select id="doc-preset" onchange="applyPreset(this.value)">
+                <option value="abnt">ABNT clássico</option>
+                <option value="cartorial">Cartorial natural</option>
+                <option value="compacto">Compacto</option>
+                <option value="livre">Livre</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Fonte do corpo</label>
+              <select id="doc-font" onchange="handleStyleChange()">
+                <option value="'Source Serif 4','Times New Roman',serif">Source Serif 4</option>
+                <option value="Georgia,serif">Georgia</option>
+                <option value="'Times New Roman',serif">Times New Roman</option>
+                <option value="'Cormorant Garamond',serif">Cormorant Garamond</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Tamanho da letra</label>
+              <input id="doc-size" type="number" min="11" max="15" step="0.1" oninput="handleStyleChange()">
+            </div>
+            <div class="field">
+              <label>Entrelinhas</label>
+              <input id="doc-line-height" type="number" min="1.4" max="2.4" step="0.05" oninput="handleStyleChange()">
+            </div>
+            <div class="field">
+              <label>Recuo do parágrafo (cm)</label>
+              <input id="doc-indent" type="number" min="0" max="4" step="0.1" oninput="handleStyleChange()">
+            </div>
+            <div class="field">
+              <label>Espaço entre parágrafos (px)</label>
+              <input id="doc-spacing" type="number" min="0" max="24" step="1" oninput="handleStyleChange()">
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">Modelos Salvos</span>
+          <div id="templates-list" class="collection"></div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">Histórico</span>
+          <div id="history-list" class="collection"></div>
+        </div>
+      </aside>
+    </main>
+
+    <div class="footer-note">Este projeto foi redesenhado como um site independente focado apenas em recibos e requerimentos.</div>
+  </div>
+<script>
+const STORAGE_KEYS = {
+  office: "aeStudio.office",
+  styles: "aeStudio.styles",
+  receipt: "aeStudio.receipt",
+  request: "aeStudio.request",
+  templates: "aeStudio.templates",
+  history: "aeStudio.history"
+};
+
+const defaultOffice = {
+  name: "Cartório Juliana",
+  subtitle: "Atendimento documental e emissão de recibos e requerimentos",
+  city: "Buriti dos Lopes",
+  state: "PI",
+  footer: "Documento emitido para os devidos fins de direito."
+};
+
+const defaultStyles = {
+  preset: "abnt",
+  font: "'Source Serif 4','Times New Roman',serif",
+  size: 12.5,
+  lineHeight: 1.95,
+  indent: 2,
+  spacing: 12
+};
+
+const defaultReceipt = {
+  name: "",
+  doc: "",
+  city: "",
+  amount: "",
+  discount: "",
+  method: "PIX",
+  service: "",
+  date: "",
+  protocol: "",
+  signer: "",
+  role: "",
+  notes: ""
+};
+
+const defaultRequest = {
+  destination: "Ilmo.(a) Sr.(a). Responsável pelo setor competente.",
+  name: "",
+  doc: "",
+  reference: "",
+  city: "",
+  date: "",
+  subject: "",
+  body: "",
+  signer: "",
+  role: "Requerente",
+  notes: ""
+};
+
+const requestPresets = {
+  certidao: {
+    subject: "solicitação de certidão",
+    body: "O requerente acima qualificado vem, respeitosamente, solicitar a expedição da certidão necessária ao atendimento de seu interesse, pedindo que o documento seja emitido na forma regularmente adotada por este setor.",
+    notes: "Documentos pessoais e referência do atendimento podem seguir anexos, se necessário."
+  },
+  segunda_via: {
+    subject: "pedido de segunda via",
+    body: "O requerente acima identificado comparece para solicitar a emissão de segunda via do documento anteriormente expedido, em razão de extravio, dano ou impossibilidade de utilização da via original.",
+    notes: "Se houver dados da emissão anterior, informe-os para facilitar a localização."
+  },
+  retificacao: {
+    subject: "pedido de retificação cadastral",
+    body: "O requerente apresenta o presente pedido a fim de que sejam corrigidos os dados cadastrais constantes do atendimento ou registro interno, conforme documentação comprobatória que acompanha esta solicitação.",
+    notes: "Anexar os documentos que comprovem a divergência e a informação correta."
+  },
+  juntada: {
+    subject: "pedido de juntada de documentos",
+    body: "O requerente requer a juntada dos documentos anexos ao atendimento ou procedimento já existente, para que passem a integrar o conjunto documental respectivo e produzam os efeitos cabíveis.",
+    notes: "Identificar o protocolo ou referência principal antes de imprimir."
+  },
+  prioridade: {
+    subject: "pedido de prioridade de análise",
+    body: "O requerente vem solicitar prioridade na análise do presente atendimento, em razão da urgência concreta narrada, esperando a apreciação conforme a possibilidade administrativa do setor competente.",
+    notes: "Explique a urgência com objetividade e, se houver, mencione documento comprobatório."
+  },
+  desistencia: {
+    subject: "pedido de desistência",
+    body: "O requerente manifesta, por meio deste instrumento, sua desistência do pedido anteriormente apresentado, requerendo o encerramento do andamento correspondente, no que couber.",
+    notes: "Se existir protocolo, ele deve ser indicado para facilitar a baixa interna."
+  }
+};
+
+function cloneData(obj){
+  return JSON.parse(JSON.stringify(obj));
+}
+
+function loadState(key, fallback){
+  try{
+    const raw = localStorage.getItem(key);
+    if(!raw) return cloneData(fallback);
+    return Object.assign(cloneData(fallback), JSON.parse(raw));
+  }catch{
+    return cloneData(fallback);
+  }
+}
+
+function saveState(key, value){
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+function byId(id){
+  return document.getElementById(id);
+}
+
+const state = {
+  currentTab: "receipt",
+  office: loadState(STORAGE_KEYS.office, defaultOffice),
+  styles: loadState(STORAGE_KEYS.styles, defaultStyles),
+  receipt: loadState(STORAGE_KEYS.receipt, defaultReceipt),
+  request: loadState(STORAGE_KEYS.request, defaultRequest),
+  templates: loadState(STORAGE_KEYS.templates, []),
+  history: loadState(STORAGE_KEYS.history, [])
+};
+
+function fillInputs(){
+  byId("office-name").value = state.office.name;
+  byId("office-subtitle").value = state.office.subtitle;
+  byId("office-city").value = state.office.city;
+  byId("office-state").value = state.office.state;
+  byId("office-footer").value = state.office.footer;
+
+  byId("r-name").value = state.receipt.name;
+  byId("r-doc").value = state.receipt.doc;
+  byId("r-city").value = state.receipt.city;
+  byId("r-amount").value = state.receipt.amount;
+  byId("r-discount").value = state.receipt.discount;
+  byId("r-method").value = state.receipt.method;
+  byId("r-service").value = state.receipt.service;
+  byId("r-date").value = state.receipt.date;
+  byId("r-protocol").value = state.receipt.protocol;
+  byId("r-signer").value = state.receipt.signer;
+  byId("r-role").value = state.receipt.role;
+  byId("r-notes").value = state.receipt.notes;
+
+  byId("q-destination").value = state.request.destination;
+  byId("q-name").value = state.request.name;
+  byId("q-doc").value = state.request.doc;
+  byId("q-reference").value = state.request.reference;
+  byId("q-city").value = state.request.city;
+  byId("q-date").value = state.request.date;
+  byId("q-subject").value = state.request.subject;
+  byId("q-body").value = state.request.body;
+  byId("q-signer").value = state.request.signer;
+  byId("q-role").value = state.request.role;
+  byId("q-notes").value = state.request.notes;
+
+  byId("doc-preset").value = state.styles.preset;
+  byId("doc-font").value = state.styles.font;
+  byId("doc-size").value = state.styles.size;
+  byId("doc-line-height").value = state.styles.lineHeight;
+  byId("doc-indent").value = state.styles.indent;
+  byId("doc-spacing").value = state.styles.spacing;
+}
+
+function moneyToNumber(value){
+  const cleaned = String(value || "").replace(/\./g, "").replace(",", ".").replace(/[^\d.-]/g, "");
+  const number = Number(cleaned);
+  return Number.isFinite(number) ? number : 0;
+}
+
+function formatMoney(number){
+  return number.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+function extensoCentena(n){
+  const units = ["", "um", "dois", "tres", "quatro", "cinco", "seis", "sete", "oito", "nove"];
+  const teens = ["dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
+  const tens = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"];
+  const hundreds = ["", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"];
+  if(n === 0) return "";
+  if(n === 100) return "cem";
+  if(n < 10) return units[n];
+  if(n < 20) return teens[n - 10];
+  if(n < 100){
+    const ten = Math.floor(n / 10);
+    const unit = n % 10;
+    return tens[ten] + (unit ? " e " + units[unit] : "");
+  }
+  const hundred = Math.floor(n / 100);
+  const remainder = n % 100;
+  return hundreds[hundred] + (remainder ? " e " + extensoCentena(remainder) : "");
+}
+
+function numberToWords(value){
+  const number = moneyToNumber(value);
+  const inteiro = Math.floor(number);
+  const centavos = Math.round((number - inteiro) * 100);
+  const partes = [];
+  const milhar = Math.floor(inteiro / 1000);
+  const resto = inteiro % 1000;
+  if(milhar){
+    partes.push(milhar === 1 ? "mil" : extensoCentena(milhar) + " mil");
+  }
+  if(resto){
+    partes.push(extensoCentena(resto));
+  }
+  const reais = partes.length ? partes.join(resto < 100 && milhar ? " e " : " ") : "zero";
+  let texto = reais + (inteiro === 1 ? " real" : " reais");
+  if(centavos){
+    texto += " e " + extensoCentena(centavos) + (centavos === 1 ? " centavo" : " centavos");
+  }
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
+function formatDateLong(dateString, city){
+  if(!dateString){
+    const today = new Date();
+    return `${city || state.office.city || "Buriti dos Lopes"}, ${today.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })}`;
+  }
+  const date = new Date(dateString + "T12:00:00");
+  return `${city || state.office.city || "Buriti dos Lopes"}, ${date.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })}`;
+}
+
+function formatDateWords(dateString){
+  const date = dateString ? new Date(dateString + "T12:00:00") : new Date();
+  return date.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+}
+
+function formatPlaceDateShort(dateString, city){
+  const date = dateString ? new Date(dateString + "T12:00:00") : new Date();
+  const place = city || state.office.city || "Buriti dos Lopes";
+  const uf = state.office.state || "PI";
+  return `${place} - ${uf}, ${date.toLocaleDateString("pt-BR")}`;
+}
+
+function escapeHtml(text){
+  return String(text || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function handleOfficeChange(){
+  state.office = {
+    name: byId("office-name").value.trim(),
+    subtitle: byId("office-subtitle").value.trim(),
+    city: byId("office-city").value.trim(),
+    state: byId("office-state").value.trim(),
+    footer: byId("office-footer").value.trim()
+  };
+  saveState(STORAGE_KEYS.office, state.office);
+  renderPreview();
+}
+
+function getReceiptFromForm(){
+  return {
+    name: byId("r-name").value.trim(),
+    doc: byId("r-doc").value.trim(),
+    city: byId("r-city").value.trim(),
+    amount: byId("r-amount").value.trim(),
+    discount: byId("r-discount").value.trim(),
+    method: byId("r-method").value,
+    service: byId("r-service").value.trim(),
+    date: byId("r-date").value,
+    protocol: byId("r-protocol").value.trim(),
+    signer: byId("r-signer").value.trim(),
+    role: byId("r-role").value.trim(),
+    notes: byId("r-notes").value.trim()
+  };
+}
+
+function getRequestFromForm(){
+  return {
+    destination: byId("q-destination").value.trim(),
+    name: byId("q-name").value.trim(),
+    doc: byId("q-doc").value.trim(),
+    reference: byId("q-reference").value.trim(),
+    city: byId("q-city").value.trim(),
+    date: byId("q-date").value,
+    subject: byId("q-subject").value.trim(),
+    body: byId("q-body").value.trim(),
+    signer: byId("q-signer").value.trim(),
+    role: byId("q-role").value.trim(),
+    notes: byId("q-notes").value.trim()
+  };
+}
+
+function updateDraft(kind){
+  if(kind === "receipt"){
+    state.receipt = getReceiptFromForm();
+    saveState(STORAGE_KEYS.receipt, state.receipt);
+  }else{
+    state.request = getRequestFromForm();
+    saveState(STORAGE_KEYS.request, state.request);
+  }
+  renderPreview();
+}
+
+function switchTab(kind){
+  state.currentTab = kind;
+  byId("tab-receipt").classList.toggle("active", kind === "receipt");
+  byId("tab-request").classList.toggle("active", kind === "request");
+  byId("receipt-panel").classList.toggle("hidden", kind !== "receipt");
+  byId("request-panel").classList.toggle("hidden", kind !== "request");
+  renderTemplates();
+  renderHistory();
+  renderPreview();
+}
+
+function setReceiptService(service){
+  byId("r-service").value = service;
+  updateDraft("receipt");
+}
+
+function applyRequestPreset(type){
+  const preset = requestPresets[type];
+  if(!preset) return;
+  byId("q-subject").value = preset.subject;
+  byId("q-body").value = preset.body;
+  byId("q-notes").value = preset.notes;
+  updateDraft("request");
+}
+
+function applyPreset(preset){
+  state.styles.preset = preset;
+  if(preset === "abnt"){
+    Object.assign(state.styles, { font: "'Source Serif 4','Times New Roman',serif", size: 12.5, lineHeight: 1.95, indent: 2, spacing: 12 });
+  }else if(preset === "cartorial"){
+    Object.assign(state.styles, { font: "Georgia,serif", size: 12.7, lineHeight: 1.9, indent: 1.8, spacing: 10 });
+  }else if(preset === "compacto"){
+    Object.assign(state.styles, { font: "'Times New Roman',serif", size: 11.8, lineHeight: 1.7, indent: 1.2, spacing: 8 });
+  }
+  saveState(STORAGE_KEYS.styles, state.styles);
+  fillInputs();
+  renderPreview();
+}
+
+function handleStyleChange(){
+  state.styles = {
+    preset: "livre",
+    font: byId("doc-font").value,
+    size: Number(byId("doc-size").value) || 12.5,
+    lineHeight: Number(byId("doc-line-height").value) || 1.95,
+    indent: Number(byId("doc-indent").value) || 2,
+    spacing: Number(byId("doc-spacing").value) || 12
+  };
+  saveState(STORAGE_KEYS.styles, state.styles);
+  byId("doc-preset").value = "livre";
+  renderPreview();
+}
+
+function buildHeader(metaLeft){
+  return `
+    <div class="doc-header">
+      <div class="doc-brand">
+        <h3>${escapeHtml(state.office.name || defaultOffice.name)}</h3>
+        <p>${escapeHtml(state.office.subtitle || defaultOffice.subtitle)}<br>${escapeHtml((state.office.city || defaultOffice.city) + (state.office.state ? " - " + state.office.state : ""))}</p>
+      </div>
+      <div class="doc-meta">${metaLeft}</div>
+    </div>
+  `;
+}
+
+function renderReceiptPreview(){
+  const data = state.receipt;
+  const bruto = moneyToNumber(data.amount);
+  const desconto = moneyToNumber(data.discount);
+  const liquido = Math.max(bruto - desconto, 0);
+  const amountText = bruto ? formatMoney(bruto) : "[valor]";
+  const netText = formatMoney(liquido);
+  const extenso = bruto ? numberToWords(bruto) : "[valor por extenso]";
+  const nome = data.name || "[nome do pagador]";
+  const doc = data.doc ? `, inscrito sob ${escapeHtml(data.doc)}` : "";
+  const cidade = data.city ? `, residente ou domiciliado em ${escapeHtml(data.city)}` : "";
+  const service = data.service || "[descrição do serviço]";
+  const protocol = data.protocol ? ` Vincula-se este recibo à referência ${escapeHtml(data.protocol)}.` : "";
+  const notes = data.notes ? `<p>${escapeHtml(data.notes)}</p>` : "";
+  const assinatura = data.signer || state.office.name || "[assinatura]";
+  const cargo = data.role || "Responsável pela emissão";
+  const descontoTrecho = desconto > 0 ? ` Houve desconto no valor de ${formatMoney(desconto)}, resultando no total líquido de ${netText} (${escapeHtml(numberToWords(liquido))}).` : "";
+  return `
+    ${buildHeader(`Recibo emitido em<br>${escapeHtml(formatDateLong(data.date, data.city))}`)}
+    <div class="doc-title">Recibo</div>
+    <div class="doc-body" style="font-family:${state.styles.font};font-size:${state.styles.size}pt;line-height:${state.styles.lineHeight};--doc-indent:${state.styles.indent}cm;--doc-paragraph-spacing:${state.styles.spacing}px">
+      <p>Recebi de ${escapeHtml(nome)}${doc}${cidade}, para os devidos fins, a quantia de ${escapeHtml(amountText)} (${escapeHtml(extenso)}), paga por meio de ${escapeHtml(data.method || "PIX")}, referente ao serviço de ${escapeHtml(service)}.${protocol}</p>
+      <p>${descontoTrecho ? descontoTrecho.trim() : "Declaro, ainda, que o valor acima corresponde ao recebimento ajustado entre as partes, servindo o presente documento como prova bastante para todos os fins de direito."}</p>
+      ${notes}
+      <p class="no-indent" style="margin-top:28px">${escapeHtml(formatDateLong(data.date, data.city))}.</p>
+    </div>
+    <div class="signature">
+      <div class="signature-line"></div>
+      <b>${escapeHtml(assinatura)}</b>
+      <span>${escapeHtml(cargo)}</span>
+    </div>
+    <div style="margin-top:40px;color:#6f5b46;font-size:11px;text-align:center">${escapeHtml(state.office.footer || defaultOffice.footer)}</div>
+  `;
+}
+
+function renderRequestPreview(){
+  const data = state.request;
+  const destino = data.destination || "Ilmo.(a) Sr.(a). Responsável pelo setor competente.";
+  const nome = data.name || "[nome do requerente]";
+  const doc = data.doc ? `, inscrito sob ${escapeHtml(data.doc)}` : "";
+  const ref = data.reference ? `<p class="no-indent"><strong>Referência:</strong> ${escapeHtml(data.reference)}</p>` : "";
+  const assunto = data.subject ? `<p class="no-indent"><strong>Assunto:</strong> ${escapeHtml(data.subject)}</p>` : "";
+  const corpo = data.body || "O requerente acima qualificado vem, respeitosamente, expor e requerer o que entender de direito, aguardando a análise e a providência cabível.";
+  const notas = data.notes ? `<p>${escapeHtml(data.notes)}</p>` : "";
+  const assinatura = data.signer || data.name || "[assinatura]";
+  const qualidade = data.role || "Requerente";
+  return `
+    ${buildHeader(`Local e data<br>${escapeHtml(formatDateLong(data.date, data.city))}`)}
+    <div class="doc-title">Requerimento</div>
+    <div class="doc-body" style="font-family:${state.styles.font};font-size:${state.styles.size}pt;line-height:${state.styles.lineHeight};--doc-indent:${state.styles.indent}cm;--doc-paragraph-spacing:${state.styles.spacing}px">
+      <p class="no-indent"><strong>${escapeHtml(destino)}</strong></p>
+      ${ref}
+      ${assunto}
+      <p>${escapeHtml(nome)}${doc}, vem, com o devido respeito, à presença de Vossa Senhoria, apresentar o presente requerimento.</p>
+      <p>${escapeHtml(corpo)}</p>
+      ${notas}
+      <p>Termos em que, pede deferimento.</p>
+      <p class="no-indent" style="margin-top:28px">${escapeHtml(formatDateLong(data.date, data.city))}.</p>
+    </div>
+    <div class="signature">
+      <div class="signature-line"></div>
+      <b>${escapeHtml(assinatura)}</b>
+      <span>${escapeHtml(qualidade)}</span>
+    </div>
+    <div style="margin-top:40px;color:#6f5b46;font-size:11px;text-align:center">${escapeHtml(state.office.footer || defaultOffice.footer)}</div>
+  `;
+}
+
+function renderPreview(){
+  byId("preview-content").innerHTML = state.currentTab === "receipt" ? renderReceiptPreview() : renderRequestPreview();
+}
+
+function renderTemplates(){
+  const container = byId("templates-list");
+  const filtered = state.templates.filter(item => item.kind === state.currentTab);
+  if(!filtered.length){
+    container.innerHTML = `<div class="muted-card">Nenhum modelo salvo para esta área ainda.<br>Monte um documento e clique em <strong>Salvar como modelo</strong>.</div>`;
+    return;
+  }
+  container.innerHTML = filtered.map(item => `
+    <div class="collection-item">
+      <h4>${escapeHtml(item.name)}</h4>
+      <p>${item.kind === "receipt" ? "Modelo de recibo" : "Modelo de requerimento"} salvo localmente para reaproveitar o preenchimento.</p>
+      <div class="mini-actions">
+        <button class="mini-btn" onclick="applyTemplate('${item.id}')">Aplicar</button>
+        <button class="mini-btn danger" onclick="deleteTemplate('${item.id}')">Excluir</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderHistory(){
+  const container = byId("history-list");
+  const filtered = state.history.filter(item => item.kind === state.currentTab);
+  if(!filtered.length){
+    container.innerHTML = `<div class="muted-card">Ainda não há documentos salvos no histórico desta área.</div>`;
+    return;
+  }
+  container.innerHTML = filtered.map(item => `
+    <div class="collection-item">
+      <h4>${escapeHtml(item.title)}</h4>
+      <p>${escapeHtml(item.when)}</p>
+      <div class="mini-actions">
+        <button class="mini-btn" onclick="loadHistoryItem('${item.id}')">Abrir</button>
+        <button class="mini-btn danger" onclick="deleteHistoryItem('${item.id}')">Excluir</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function saveCurrentTemplate(){
+  const name = prompt("Nome para este modelo:");
+  if(!name) return;
+  const item = {
+    id: crypto.randomUUID(),
+    kind: state.currentTab,
+    name,
+    data: cloneData(state.currentTab === "receipt" ? state.receipt : state.request)
+  };
+  state.templates.unshift(item);
+  saveState(STORAGE_KEYS.templates, state.templates);
+  renderTemplates();
+  toast("Modelo salvo com sucesso.");
+}
+
+function applyTemplate(id){
+  const item = state.templates.find(entry => entry.id === id);
+  if(!item) return;
+  if(item.kind === "receipt"){
+    state.receipt = Object.assign(cloneData(defaultReceipt), item.data);
+    saveState(STORAGE_KEYS.receipt, state.receipt);
+  }else{
+    state.request = Object.assign(cloneData(defaultRequest), item.data);
+    saveState(STORAGE_KEYS.request, state.request);
+  }
+  fillInputs();
+  switchTab(item.kind);
+}
+
+function deleteTemplate(id){
+  state.templates = state.templates.filter(item => item.id !== id);
+  saveState(STORAGE_KEYS.templates, state.templates);
+  renderTemplates();
+}
+
+function saveCurrentHistory(){
+  const title = state.currentTab === "receipt"
+    ? `Recibo - ${state.receipt.name || "sem nome"}`
+    : `Requerimento - ${state.request.name || "sem nome"}`;
+  const item = {
+    id: crypto.randomUUID(),
+    kind: state.currentTab,
+    title,
+    when: new Date().toLocaleString("pt-BR"),
+    data: cloneData(state.currentTab === "receipt" ? state.receipt : state.request)
+  };
+  state.history.unshift(item);
+  state.history = state.history.slice(0, 30);
+  saveState(STORAGE_KEYS.history, state.history);
+  renderHistory();
+  toast("Documento salvo no histórico.");
+}
+
+function loadHistoryItem(id){
+  const item = state.history.find(entry => entry.id === id);
+  if(!item) return;
+  if(item.kind === "receipt"){
+    state.receipt = Object.assign(cloneData(defaultReceipt), item.data);
+    saveState(STORAGE_KEYS.receipt, state.receipt);
+  }else{
+    state.request = Object.assign(cloneData(defaultRequest), item.data);
+    saveState(STORAGE_KEYS.request, state.request);
+  }
+  fillInputs();
+  switchTab(item.kind);
+}
+
+function deleteHistoryItem(id){
+  state.history = state.history.filter(item => item.id !== id);
+  saveState(STORAGE_KEYS.history, state.history);
+  renderHistory();
+}
+
+function resetCurrentForm(){
+  if(state.currentTab === "receipt"){
+    state.receipt = cloneData(defaultReceipt);
+    saveState(STORAGE_KEYS.receipt, state.receipt);
+  }else{
+    state.request = cloneData(defaultRequest);
+    saveState(STORAGE_KEYS.request, state.request);
+  }
+  fillInputs();
+  renderPreview();
+}
+
+function copyPreviewText(){
+  const text = byId("preview-content").innerText;
+  navigator.clipboard.writeText(text);
+  toast("Texto copiado.");
+}
+
+function printPreview(){
+  window.print();
+}
+
+function exportWord(){
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>${byId("preview-content").innerHTML}</body></html>`;
+  const blob = new Blob(["\ufeff", html], { type: "application/msword" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `${state.currentTab === "receipt" ? "recibo" : "requerimento"}-${Date.now()}.doc`;
+  link.click();
+  URL.revokeObjectURL(url);
+  toast("Arquivo Word gerado.");
+}
+
+function renderReceiptPreviewStyled(){
+  const data = state.receipt;
+  const bruto = moneyToNumber(data.amount);
+  const desconto = moneyToNumber(data.discount);
+  const liquido = Math.max(bruto - desconto, 0);
+  const amountText = bruto ? formatMoney(bruto) : "[valor]";
+  const extenso = bruto ? numberToWords(bruto) : "[valor por extenso]";
+  const nome = data.name || "[nome do pagador]";
+  const cidade = data.city || "[municipio]";
+  const service = data.service || "[descricao do servico]";
+  const notes = data.notes ? `<p>${escapeHtml(data.notes)}</p>` : "";
+  const assinatura = data.signer || state.office.name || "[assinatura]";
+  const cargo = data.role || "Responsavel pela emissao";
+  const protocol = data.protocol ? ` referente ao protocolo <strong>${escapeHtml(data.protocol)}</strong>` : "";
+  const discountNote = desconto > 0 ? `, ja considerado desconto de <strong>${escapeHtml(formatMoney(desconto))}</strong>, totalizando <strong>${escapeHtml(formatMoney(liquido))}</strong> (${escapeHtml(numberToWords(liquido))})` : "";
+  return `
+    <div class="receipt-doc">
+      <div class="receipt-watermark"><img src="assets/logo-jf.jpg" alt="Marca d'agua"></div>
+      <div class="receipt-top">
+        <img src="assets/logo-jf.jpg" alt="Logo do cartorio">
+        <div class="receipt-cartorio">${escapeHtml(state.office.name || defaultOffice.name)}</div>
+        <div class="receipt-address">${escapeHtml(state.office.subtitle || defaultOffice.subtitle)}<br>${escapeHtml((state.office.city || defaultOffice.city) + " - " + (state.office.state || defaultOffice.state))}</div>
+      </div>
+      <div class="receipt-title">Recibo de Pagamento</div>
+      <div class="receipt-body">
+        <p>Recebemos de <strong>${escapeHtml(nome)}</strong>, do municipio de <strong>${escapeHtml(cidade)}</strong>, a quantia de <strong>${escapeHtml(amountText)}</strong> (<strong>${escapeHtml(extenso)}</strong>), paga em <strong>${escapeHtml((data.method || "PIX").toLowerCase())}</strong>, na data de <strong>${escapeHtml(formatDateWords(data.date))}</strong>, referente ao procedimento de pagamento de <strong>${escapeHtml(service)}</strong>${protocol}${discountNote}.</p>
+        <p>O presente recibo e emitido para os devidos fins de direito, especialmente para comprovacao de pagamento junto a serventia.</p>
+        ${notes}
+        <div class="receipt-date-line">${escapeHtml(formatPlaceDateShort(data.date, data.city))}</div>
+      </div>
+      <div class="receipt-signature">
+        <div class="receipt-signature-line"></div>
+        <div class="receipt-signature-name">${escapeHtml(assinatura)}</div>
+        <div class="receipt-signature-role">${escapeHtml(cargo)}</div>
+      </div>
+      <div class="receipt-footer-note">${escapeHtml(state.office.footer || defaultOffice.footer)}</div>
+    </div>
+  `;
+}
+
+function renderPreview(){
+  byId("preview-content").innerHTML = state.currentTab === "receipt" ? renderReceiptPreviewStyled() : renderRequestPreview();
+}
+
+function printPreview(){
+  const popup = window.open("", "_blank", "width=900,height=1200");
+  if(!popup) return;
+  const logoUrl = new URL("assets/logo-jf.jpg", window.location.href).href;
+  const receiptCss = `
+    body{margin:0;background:#fff;color:#25190e;font-family:Arial,sans-serif}
+    .sheet{padding:1.6cm 1.9cm}
+    .receipt-doc{position:relative}
+    .receipt-watermark{position:absolute;inset:125px 0 130px 0;display:flex;align-items:center;justify-content:center;opacity:.08}
+    .receipt-watermark img{width:320px;max-width:68%}
+    .receipt-top{text-align:center;margin-bottom:18px;position:relative;z-index:1}
+    .receipt-top img{width:86px;height:86px;object-fit:contain;margin-bottom:4px}
+    .receipt-cartorio{font-family:Arial Black,Arial,sans-serif;font-size:22pt;letter-spacing:.03em;text-transform:uppercase;color:#122d74}
+    .receipt-address{font-size:10.5pt;line-height:1.45;color:#28211a}
+    .receipt-title{margin:24px 0 22px;text-align:center;font-family:Arial Black,Arial,sans-serif;font-size:15pt;letter-spacing:.05em;text-transform:uppercase}
+    .receipt-body{position:relative;z-index:1;font-size:12pt;line-height:2;text-align:justify}
+    .receipt-body p{margin:0 0 14px}
+    .receipt-date-line{margin-top:34px;text-align:right;font-size:12pt}
+    .receipt-signature{margin-top:54px;text-align:center;position:relative;z-index:1}
+    .receipt-signature-line{width:360px;max-width:100%;margin:0 auto 10px;border-top:1px solid #2f2417}
+    .receipt-signature-name{font-size:12pt;font-weight:700}
+    .receipt-signature-role{font-size:11pt}
+    .receipt-footer-note{margin-top:38px;text-align:center;font-size:10px;color:#6f5b46}
+    .doc-header{display:flex;justify-content:space-between;gap:18px;padding-bottom:18px;border-bottom:1px solid #d8c8af;margin-bottom:24px}
+    .doc-brand h3{margin:0;font-size:28pt;font-family:'Times New Roman',serif}
+    .doc-brand p{margin:8px 0 0;color:#6f5b46;line-height:1.7;font-size:13px}
+    .doc-meta{text-align:right;font-size:12px;color:#715d49;line-height:1.7}
+    .doc-title{text-align:center;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:15px;margin:4px 0 26px}
+    .doc-body{font-family:${state.styles.font};font-size:${state.styles.size}pt;line-height:${state.styles.lineHeight};text-align:justify}
+    .doc-body p{margin:0 0 ${state.styles.spacing}px;text-indent:${state.styles.indent}cm}
+    .doc-body p.no-indent{text-indent:0}
+    .signature{margin-top:48px;text-align:center}
+    .signature-line{width:280px;margin:0 auto 8px;border-top:1px solid #3d2b19}
+    .signature b{display:block;font-size:12pt}
+    .signature span{color:#6f5b46;font-size:11pt}
+  `;
+  const normalized = byId("preview-content").innerHTML.replaceAll('src="assets/logo-jf.jpg"', `src="${logoUrl}"`);
+  popup.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Impressao</title><style>${receiptCss}</style></head><body><div class="sheet">${normalized}</div><script>window.onload=function(){window.print();setTimeout(function(){window.close();},150);};<\/script></body></html>`);
+  popup.document.close();
+}
+
+function toast(message){
+  let el = byId("toast");
+  if(!el){
+    el = document.createElement("div");
+    el.id = "toast";
+    el.style.cssText = "position:fixed;right:18px;bottom:18px;padding:12px 16px;background:#132333;color:#eff7fb;border:1px solid rgba(255,255,255,.08);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:9999;font-size:13px;font-weight:700";
+    document.body.appendChild(el);
+  }
+  el.textContent = message;
+  el.style.opacity = "1";
+  clearTimeout(el._hide);
+  el._hide = setTimeout(() => {
+    el.style.opacity = "0";
+  }, 1800);
+}
+
+function init(){
+  if(state.office.name === "Atos Essenciais Studio"){
+    state.office = cloneData(defaultOffice);
+    saveState(STORAGE_KEYS.office, state.office);
+  }
+  if(!state.receipt.date){
+    state.receipt.date = new Date().toISOString().slice(0, 10);
+    saveState(STORAGE_KEYS.receipt, state.receipt);
+  }
+  if(!state.request.date){
+    state.request.date = new Date().toISOString().slice(0, 10);
+    saveState(STORAGE_KEYS.request, state.request);
+  }
+  fillInputs();
+  switchTab("receipt");
+  renderTemplates();
+  renderHistory();
+  renderPreview();
+}
+
+init();
+</script>
+</body>
+</html>
